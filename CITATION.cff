@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the article for the mathematical claims and this repository for the computational evidence."
+type: software
+title: "Word representations of circulant graphs of degrees five, six and seven: manuscript and computational evidence"
+version: "1.0.0"
+date-released: "2026-12-02"
+license: Apache-2.0
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/tkmt-lab/circulant-word-representations"
+preferred-citation:
+  type: article
+  title: "Word representations of circulant graphs of degrees five, six and seven"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko
+      affiliation: "Independent researcher"
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/tkmt-lab/circulant-word-representations"

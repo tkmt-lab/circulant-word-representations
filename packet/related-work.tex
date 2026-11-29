@@ -1,0 +1,94 @@
+\section{Related work}
+
+Roy and Hariharasubramanian conjectured that every circulant graph of degree
+five admits a representing word (\emph{On the Word-Representability of 5-Regular
+Circulant Graphs}, CALDAM 2026, LNCS 16445, pp.~194--208,
+\href{https://doi.org/10.1007/978-3-032-17156-6_15}{Conjecture~1, p.~207}).
+This includes disconnected graphs. Write $C_N(S)$ for the simple
+undirected graph on $\mathbb Z/N\mathbb Z$ in which two vertices are
+adjacent when their cyclic distance belongs to $S$. In degree five the jumps
+are $a,b,m$ with $N=2m$ and $0<a<b<m$. If $g=\gcd(a,b,m)$, the graph has
+$g$ components, each a copy of $C_{2m/g}(a/g,b/g,m/g)$. Word-representability
+can be tested component by component. Both facts appear in
+\href{https://arxiv.org/pdf/2512.05480v1}{Roy and Hariharasubramanian,
+arXiv:2512.05480v1, Theorems~5 and~9, pp.~4--5}.
+Their Theorem~17 (p.~6) covers odd $m$ when $a$ and $b$ have the same
+parity. Their Theorem~29 (p.~18) gives a representation using at most three
+copies of each letter for $C_{2m}(1,2,m)$ when $m>3$.
+
+Halld\'{o}rsson, Kitaev and Pyatkin characterized word-representable
+graphs by the existence of a semi-transitive orientation and deduced that
+every 3-colourable graph is word-representable
+(\href{https://arxiv.org/pdf/1501.07108v1}{\emph{Semi-transitive orientations
+and word-representable graphs}, arXiv:1501.07108v1, Theorem~3, p.~9,
+and Corollary~3, p.~12}). This gives the conclusion of the conjecture for
+the 3-colourable cases of the chromatic classification by Meszka, Nedela
+and Rosa (\href{https://doi.org/10.1016/j.disc.2007.11.065}{\emph{The
+chromatic number of 5-valent circulants}, Discrete Math.\ 308 (2008),
+6269--6284}). Modular multiplication also has a precedent in circular
+colouring. Gao and Zhu use $v\mapsto Kv\bmod N$ to obtain a circular
+colouring from the least cyclic distance of a multiplied jump
+(\href{https://www.math.nsysu.edu.tw/~zhu/papers/circ/star-extremal.pdf}{\emph{Star-extremal
+graphs and the lexicographic product}, Discrete Math.\ 152 (1996),
+proof of Theorem~4, p.~151}). When that least distance exceeds $N/4$,
+three increasing edges followed by a closing edge would require more
+than $N$ units around the circle. Orienting by the residues therefore
+gives a semi-transitive orientation. A proof for all jumps must also
+handle graphs containing a four-clique, such as the one on the even
+vertices of $C_8(1,2,4)$. There is also a direct construction when
+$a+b=m$ and the graph is connected. The antipodal pairs form a cycle
+of two-vertex cliques, so the graph is obtained from $C_m$ by substituting
+$K_2$ at each vertex. Substitution of a comparability graph preserves
+word-representability (Kitaev, as quoted by Dwary and Krishna, \href{https://arxiv.org/pdf/2412.17648v1}{arXiv:2412.17648v1,
+Theorem~2, p.~4}).
+
+Kitaev and Pyatkin proved semi-transitivity for every 4-regular circulant
+(\href{https://arxiv.org/pdf/2003.06204v2}{\emph{On semi-transitive
+orientability of triangle-free graphs}, arXiv:2003.06204v2, Theorem~8,
+p.~10}). For higher degrees, Srinivasan and Hariharasubramanian studied
+conditions on the set of jumps (\href{https://doi.org/10.1016/j.dam.2025.08.025}{\emph{On
+semi-transitive orientability of circulant graphs}, Discrete Appl.\ Math.\
+377 (2025), 498--509}). In \href{https://arxiv.org/pdf/2406.03168v1}{their
+preprint, arXiv:2406.03168v1}, Theorem~2.5 (p.~5) gives a semi-transitive
+orientation for the interval of jumps from $t$ to $\lfloor N/2\rfloor$,
+and Theorem~3.1 (p.~5) gives a two-uniform representing word for the
+interval from $1$ to $k$. The latter includes $C_N(1,2,3)$ at every
+order $N\ge7$. Roy and Hariharasubramanian use the degree-eight
+example $C_{14}(3,4,5,6)$ to ask whether counterexamples exist in each of
+degrees six and seven (arXiv:2512.05480v1, Section~4,
+\href{https://arxiv.org/pdf/2512.05480v1}{Problem~3, p.~21}).
+
+A catalogue of obstructions provides a test for individual exceptions.
+Deleting letters from a representing word gives a word for the induced
+subgraph on the remaining letters. Kitaev and Zhong display the
+seven-vertex obstructions and cite Zhong's catalogue of all connected
+non-word-representable graphs through order nine
+(\href{https://doi.org/10.1016/j.ic.2026.105543}{\emph{Algorithms for
+Short Human-Verifiable Proofs of Non-Word-Representability}, Inform.\
+and Comput.\ 313, 105543, Fig.~4, p.~5, and reference~16}).
+The seven- and nine-vertex matrices in the
+\href{https://spider-v.science.strath.ac.uk/sergey.kitaev/nwr-graphs.zip}{catalogue}
+can be compared with induced subgraphs of a candidate circulant.
+
+Among connected simple six-regular circulants, Table~\ref{tab:exceptions}
+lists all six non-word-representable jump-set orbits, one at each of orders
+12, 13, 15 and 16 and two at order~20. Every orbit outside the table is
+word-representable. Orbits allow sign changes, reordering and multiplication
+of all jumps by a common unit modulo $N$.
+
+In degree seven, Choi, Jinha Kim and Minki Kim exhibit the lexicographic
+product $K_2[C_5]$ with an induced wheel on a five-cycle
+(\href{https://doi.org/10.1007/s10878-018-0358-7}{\emph{On operations
+preserving semi-transitive orientability of graphs}, J.\ Comb.\ Optim.\
+37 (2019), 1351--1366, Fig.~5, left}). In $C_{10}(1,2,3,5)$ the even and odd
+vertices each induce a five-cycle. All edges between the cycles are present,
+which identifies this circulant with the published example. Kitaev and Pyatkin proved the wheel obstruction
+(see Kitaev and Martin, \href{https://arxiv.org/pdf/2605.18308v1}{arXiv:2605.18308v1,
+Theorem~22}). It applies to
+$C_{2m}(2,4,m-4,m)$ for odd $m\ge7$, with hub $0$ and rim
+$(2,4,m,-4,-2)$. For $C_{2m}(1,d,m-d,m)$ with $d\ge2$ and $m>3d$,
+the argument for the whole
+family uses the cyclic orders forced on adjacent four-cliques.
+Both families extend to unbounded orders. The exhaustive degree-seven
+classification in this paper concerns connected simple circulants of
+order at most~60.

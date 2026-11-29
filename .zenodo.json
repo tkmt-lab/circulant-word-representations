@@ -1,0 +1,22 @@
+{
+  "title": "Word representations of circulant graphs of degrees five, six and seven",
+  "version": "1.0.0",
+  "publication_date": "2026-12-02",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/circulant-word-representations",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>A word represents a graph when every vertex occurs and each pair of distinct letters alternates in the restricted word exactly when the vertices are adjacent. Every simple five-regular circulant has a representing word, including disconnected graphs, and the jump-parameter theorem is checked in Lean. Among connected simple six-regular circulants of all orders exactly six jump-set orbits are non-representable. For connected simple seven-regular circulants through order 60, 2,792 of 3,087 orbits are representable and 295 are not. Two infinite families of non-representable circulants are given: C_{2m}(1,d,m-d,m) for d at least 2 and m greater than 3d, and C_{2m}(2,4,m-4,m) for odd m at least 7. Bibliographic priority, a classification at all orders in degree seven, disconnected six- and seven-regular circulants, a Lean formalization of the six- or seven-regular results or of the whole paper, and human peer review are outside the claims.</p><p>Tatsuhiko Takimoto is the author and bears responsibility for the claims. AI tools assisted with proof development, implementation and computational checks, and OpenAI Codex was used to draft the manuscript.</p><p>Licences: the article text and data are under CC BY 4.0; code is under Apache-2.0 (see LICENSE).</p>"
+}

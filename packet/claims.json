@@ -1,0 +1,104 @@
+{
+  "paper": "paper.tex",
+  "path_base": "packet root",
+  "claims": [
+    {
+      "number": 1,
+      "section": "sec:five",
+      "latex_label": "thm:five",
+      "quantification": "Every simple five-regular circulant in any cyclic numbering. For all natural m,a,b with 0<a<b<m the graph C_{2m}(a,b,m) is WR. Connected components admit multiplier orders.",
+      "proof": "Lean proof of the parameter theorem, with a paper correspondence in both directions to arbitrary presentations.",
+      "verification_report": "reviews/five.md",
+      "evidence": [
+        "formal/FiveAll.lean",
+        "formal/Components.lean",
+        "formal/Integration.lean",
+        "formal/Audit.lean",
+        "formal/height-word/GraphBase.lean",
+        "formal/height-word/Words.lean"
+      ],
+      "verdict": "conditional",
+      "conditions": "Read the absolute value in §2.2 of arXiv:2512.05480v1 as circular distance. The parameter theorem includes disconnected graphs. Arbitrary cyclic numbering is identified on paper."
+    },
+    {
+      "number": 2,
+      "section": "sec:six",
+      "latex_label": "thm:six",
+      "quantification": "All connected simple six-regular circulants, all N. Exactly the six signed permutation/unit orbits displayed in Table 1 are non-WR.",
+      "proof": "Computer-assisted proof. Exhaustive decisions through 90, bounded relation pairs, cyclic plane characters, exact open intervals and four bounded path checks above 90.",
+      "verification_report": "reviews/six.md",
+      "evidence": [
+        "evidence/six/check_finite.py",
+        "evidence/six/orbits.csv",
+        "evidence/six/finite-check.txt",
+        "evidence/six/moments.py",
+        "evidence/six/planes.py",
+        "evidence/six/planes.csv",
+        "evidence/six/four.py",
+        "evidence/circles/windows.py",
+        "evidence/circles/representatives.tsv"
+      ],
+      "verdict": "confirmed",
+      "conditions": "Connected and simple. Signs, permutations and unit multiples. Finite decisions for N ≤ 90 meet the general proof at N = 91."
+    },
+    {
+      "number": 3,
+      "section": "sec:seven",
+      "latex_label": "thm:finite",
+      "quantification": "All connected simple seven-regular circulants of order at most 60. 25819 sorted triples, 3087 orbits, 2792 WR, 295 non-WR, zero undecided.",
+      "proof": "Exhaustive finite enumeration with orders, induced subgraphs and propositional refutations.",
+      "verification_report": "reviews/seven.md",
+      "evidence": [
+        "certificates/replay.py",
+        "certificates/rows.jsonl.gz",
+        "certificates/proofs.tar.gz",
+        "certificates/counts.tsv",
+        "evidence/seven/census.tsv",
+        "evidence/seven/audit.py"
+      ],
+      "verdict": "confirmed",
+      "conditions": "Connected and simple, N ≤ 60. Signs, permutations and unit multiples."
+    },
+    {
+      "number": 4,
+      "section": "sec:seven",
+      "latex_label": "thm:fibres",
+      "quantification": "For integers d>=2, m>3d the connected simple graph C_{2m}(1,d,m-d,m) is non-WR. At least floor((m-1)/3)-1 negative jump-set orbits at each order 2m, m>=7.",
+      "proof": "General cyclic-order proof and stabilizer argument. Finite tests of 513 parameters corroborate it.",
+      "verification_report": "reviews/seven.md",
+      "evidence": [
+        "evidence/seven/families.py",
+        "evidence/seven/local.py",
+        "paper.tex"
+      ],
+      "verdict": "confirmed",
+      "conditions": "Integers d ≥ 2 and m > 3d. The orbit lower bound applies at each m ≥ 7."
+    },
+    {
+      "number": 5,
+      "section": "sec:seven",
+      "latex_label": "thm:wheel",
+      "quantification": "For every odd integer m>=7 the connected simple graph C_{2m}(2,4,m-4,m) contains an induced W5 and is non-WR.",
+      "proof": "General induced-distance proof plus heredity. Finite check of 27 parameters.",
+      "verification_report": "reviews/seven.md",
+      "evidence": [
+        "evidence/seven/families.py",
+        "evidence/seven/verify.py",
+        "paper.tex"
+      ],
+      "verdict": "confirmed",
+      "conditions": "Odd integers m ≥ 7. The five rim vertices induce a cycle."
+    }
+  ],
+  "not_claimed": [
+    "Bibliographic priority or first discovery.",
+    "A classification at all orders in degree seven.",
+    "Equality of jump-set orbit counts and counts up to unrestricted graph isomorphism.",
+    "Extension of the degree-six and degree-seven classifications to disconnected circulants.",
+    "Lean formalization of arbitrary numbering extraction, the six- or seven-regular results, or the entire paper."
+  ],
+  "remaining_obligations": [
+    "Confirm outstanding published-edition passages when legally accessible.",
+    "Build and audit the renamed Lean sources with pinned dependencies."
+  ]
+}

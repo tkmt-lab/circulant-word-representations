@@ -1,0 +1,76 @@
+name: Reproduce the packet
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # Debian 13 matches the reference build named in packet/VERIFY.md.
+    container: debian:13
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates bash coreutils gawk python3 python3-pip texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
+      - uses: actions/checkout@v4
+      - name: Commands from packet/VERIFY.md
+        working-directory: packet
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          root=$(pwd -P)
+          work=$(mktemp -d)
+          python3 -B verify_manifest.py
+          bash build.sh "$work/typeset"
+          cmp tables.tex "$work/typeset/tables.tex"
+          cmp paper.pdf "$work/typeset/paper.pdf"
+          sha256sum paper.pdf "$work/typeset/paper.pdf"
+          cd "$root/evidence/six"
+          python3 -B finite.py 90 > "$work/orbits.csv"
+          cmp orbits.csv "$work/orbits.csv"
+          python3 -B check_finite.py > "$work/finite-check.txt"
+          cmp finite-check.txt "$work/finite-check.txt"
+          python3 -B moments.py > "$work/moments.txt"
+          cmp moments.txt "$work/moments.txt"
+          python3 -B planes.py > "$work/planes.csv"
+          cmp planes.csv "$work/planes.csv"
+          python3 -B four.py abstract
+          cd "$root"
+          python3 -B certificates/replay.py certificates/rows.jsonl.gz certificates/proofs.tar.gz
+          python3 -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --target "$work/deps" 'python-sat==1.9.dev25' 'six==1.17.0'
+          export PYTHONPATH="$work/deps"
+          python3 -B evidence/seven/audit.py evidence/seven/census.tsv
+          python3 -B evidence/seven/families.py
+          python3 -B verify_manifest.py
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download prebuilt mathlib
+        working-directory: packet/formal
+        run: lake exe cache get
+      - name: Build the formalization (default target FiveAll)
+        working-directory: packet/formal
+        run: lake build
+      - name: Print axioms (Audit.lean)
+        working-directory: packet/formal
+        run: lake env lean Audit.lean | tee "$RUNNER_TEMP/audit.txt"
+      - name: Axiom gate (standard axioms only)
+        run: |
+          out="$RUNNER_TEMP/audit.txt"
+          if grep -q 'sorryAx' "$out"; then echo "sorryAx found"; exit 1; fi
+          grep -q 'depends on axioms' "$out" || { echo "no axiom line printed"; exit 1; }
+          bad=$(grep -oE '\[[^]]*\]' "$out" | tr -d '[]' | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -vxE 'propext|Classical\.choice|Quot\.sound' || true)
+          if [ -n "$bad" ]; then echo "Unexpected axioms:"; echo "$bad"; exit 1; fi
+          echo "Axioms are standard only."

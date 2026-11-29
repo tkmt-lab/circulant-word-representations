@@ -1,0 +1,3 @@
+# Verification record — degree six
+
+Confirmed for connected simple inputs at all orders under signed permutations and unit multiplication. Through order 90 the independent census decided 278,917 triples in 16,026 orbits. It verified 16,020 orders and refuted the six remaining representatives by two searches. Above 90 two short relations reduce the inputs to 1,097 types; 1,093 have positive width with maximum bound 90. Four empty-band types have other valid orders from 91 onwards. Direct checks on 72,950 specializations through 400 supplement the general argument. The independent verifier read the proof text and rebuilt the finite tables. No formal proof in Lean is claimed.

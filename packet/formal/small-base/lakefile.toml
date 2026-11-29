@@ -1,0 +1,7 @@
+name = "smallBase"
+version = "0.1.0"
+defaultTargets = ["SmallBase"]
+moreLeanArgs = ["-j1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "SmallBase"

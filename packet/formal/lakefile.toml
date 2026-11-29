@@ -1,0 +1,32 @@
+name = "fiveAll"
+version = "0.1.0"
+defaultTargets = ["FiveAll"]
+moreLeanArgs = ["-j1", "-DElab.async=false"]
+
+# Both arithmetic packages use mathlib v4.19.0.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[require]]
+name = "smallBase"
+path = "small-base"
+
+# Compile the existing sources with this package's thread settings and build directory.
+[[lean_lib]]
+name = "OddAverage"
+srcDir = "odd-average"
+
+[[lean_lib]]
+name = "Families"
+srcDir = "families"
+
+[[lean_lib]]
+name = "HeightWord"
+srcDir = "height-word"
+roots = ["Words", "GraphBase", "Height", "Routes", "Classes", "Blocks", "Order", "HeightWord"]
+
+[[lean_lib]]
+name = "FiveAll"
+roots = ["FiveAll", "Integration", "Components"]
