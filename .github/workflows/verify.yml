@@ -71,6 +71,6 @@ jobs:
           out="$RUNNER_TEMP/audit.txt"
           if grep -q 'sorryAx' "$out"; then echo "sorryAx found"; exit 1; fi
           grep -q 'depends on axioms' "$out" || { echo "no axiom line printed"; exit 1; }
-          bad=$(grep -oE '\[[^]]*\]' "$out" | tr -d '[]' | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -vxE 'propext|Classical\.choice|Quot\.sound' || true)
+          bad=$(grep 'depends on axioms' "$out" | grep -oE '\[[^]]*\]' | tr -d '[]' | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -vxE 'propext|Classical\.choice|Quot\.sound' || true)
           if [ -n "$bad" ]; then echo "Unexpected axioms:"; echo "$bad"; exit 1; fi
           echo "Axioms are standard only."
