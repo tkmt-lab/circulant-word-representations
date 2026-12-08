@@ -4,9 +4,9 @@ set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")" && pwd -P)
 mkdir -- "${1:?supply a new output directory}"
 cd -- "$1"
-cp -- "$root"/{paper,related-work}.tex .
+cp -- "$root"/{paper,related-work,paired-proofs,pair-free-proof}.tex .
 python3 -B "$root/tables.py" > tables.tex
-cmp "$root/tables.tex" tables.tex
+if [[ -f "$root/tables.tex" ]]; then cmp "$root/tables.tex" tables.tex; fi
 export SOURCE_DATE_EPOCH=1764547200 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C
 pdflatex -no-shell-escape -halt-on-error -interaction=batchmode paper.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=batchmode paper.tex

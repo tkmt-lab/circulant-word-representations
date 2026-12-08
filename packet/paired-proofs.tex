@@ -1,0 +1,229 @@
+\appendix
+\section{Orders and obstructions with a complementary pair}\label{app:orders}
+For $i\bmod m$ write $F_i=\{i,i+m\}$. Each fibre is a clique, and
+$F_i,F_{i+a}$ are completely joined. A singleton step $x$ matches each
+vertex to its translate in $F_{i+x}$. When $2x=m$, its two signs give
+both matchings. We use the following form of the orientation criterion
+of Section~\ref{sec:model}. Around a circular ordering of the vertices,
+every simple cycle traversed in circular order must span a clique.
+Cutting at its least vertex turns such a cycle into an increasing path
+with adjacent ends, and closing any such path gives that cycle.
+In particular a four-cycle missing either diagonal has two ascents in
+each direction. A phase ordering below sorts the residues of the given
+phases, breaking ties by the vertex label unless a fibre order is specified.
+
+\subsection{Odd half-order and even singleton}
+Write $b=v\bmod2$. It labels the two vertices of each fibre, and all
+singleton matchings preserve $b$. First suppose $x$ is a unit modulo $m$
+and $m\ge7$. In the fibre index $i=vx^{-1}\bmod m$ the matching steps
+are $\pm1$ and the complete joins are at $\pm d$. Necessarily
+$2\le d\le(m-1)/2$. At $d=2$ the vertices
+$(0,1),(2,0),(1,0),(-1,0),(-2,0)$ form an induced pentagon in the
+neighbourhood of $(0,0)$. Checking the three edge types above excludes
+the chords (the other nonzero index distances are $3$ or $4$ up to sign).
+The wheel argument of Theorem~\ref{thm:wheel} applies.
+
+For $3\le d<(m-1)/2$, put $p=1$ for odd $d$, and otherwise let $p$ be
+the first positive odd integer with $pd>m/2$. Order lexicographically by
+$(ti\bmod m,i,b)$ with $t=(m-p)/2$. Both fibre steps have circular
+height distance greater than $m/4$. For odd $d$ the distances are
+$(m-1)/2,(m-d)/2$. For even $d$ we have $p\le m/(2d)+2<m/2$ and
+$m/2<pd\le m/2+2d<3m/2$, with $td\equiv-pd/2\bmod m$.
+An increasing path with adjacent ends thus changes fibres at most twice.
+Three visited fibres must form a triangle. A triangle using both step
+types would require $d\equiv\pm2$ or $2d\equiv\pm1\bmod m$,
+excluded in this range. With complete joins the visited vertices form
+a clique. With matchings alone the endpoints have the same layer $b$,
+which can only increase within a fibre, so the whole path stays in one
+layer of a quotient clique. A single fibre is itself a clique.
+
+At $d=(m-1)/2$, take the unique $k\bmod 2m$ with $k=-2i\bmod m$ and
+$k=b\bmod2$. The jumps in this numbering are $\pm1,\pm2,m,m\pm1$.
+Use height $(-3k-2b)\bmod2m$. Write a step as $e+m\ell$, with
+$e=\pm1,\pm2$ for $\ell=0$ and $e=-1,0,1$ for $\ell=1$. Its height
+increment modulo $2m$ is $m\ell+D$, $D=-3e-2(b'-b)$.
+For local steps $D$ has sign opposite $e$ and $1\le|D|\le6$.
+For $\ell=1$ we have $|D|\le3$. No edge ties. On a cycle traversed in
+order the positive increments sum to $2m$. Counting positive local
+steps by $B$ and steps with $\ell=1$ by $E$ gives
+\[
+ 2m=m(2B+E)-3\sum e,\qquad \sum e\equiv0\bmod m,\qquad
+ 2B+E\le 2m/(m-3)<4 .
+\]
+Indeed the respective increments counted are at least $2m-6$ and $m-3$.
+Thus $2B+E=2$ and $\sum e=0$. For $B=1$ the vertices fit within
+three consecutive labels, a clique. Otherwise $E=2$ and the negative
+local steps have total magnitude at most two. A cycle with more than
+three vertices then has two local $-1$ steps and two $m+1$ steps.
+Up to translation and cyclic shift its vertices are $(0,-1,-2,m-1)$
+or $(0,-1,m,m-1)$. Both diagonals exist in each case.
+
+For the nonunit case put $g=\gcd(x,m)$, $h=m/g$. Both are odd and
+at least three, and $\gcd(a,g)=1$. Choose $k$ with
+$k(x/g)\equiv(h-1)/2\bmod h$. Then $kx\bmod m$ lies in the closed
+middle third. Varying $k$ by multiples of $h$ moves $ka\bmod m$ through
+$g$ points spaced $h$ apart. The closed middle third has length at least
+$h$, so both residues can be placed in it. Colour the fibres by
+$\lfloor3(ki\bmod m)/m\rfloor$ in the original index. This is a proper
+three-colouring, since points of one colour have distance strictly less
+than $m/3$. Sort by colour, then $i$, then $b$. An increasing path
+changes fibres at most twice. A mixed triangle would require
+$a\equiv\pm2x$ or $2a\equiv\pm x\bmod m$, both impossible modulo $g$.
+The same clique and constant-layer arguments apply. This proves cases
+2 and 3 beyond the base in Table~\ref{tab:baseorders}.
+
+\subsection{Unit singleton modulo the full order}
+For cases 4 and 6 multiply by $x^{-1}$ modulo $2m$ and use $d$ as in
+Section~\ref{sec:decision}. Suppose $m\ge7$. For each fibre or complete-join
+step $s=m,\pm d,m\pm d$, the square $i,i+s,i+s+1,i+1$ misses a diagonal.
+For $s=m$ the diagonal differences $m\pm1$ are absent. Otherwise both
+diagonals could occur only if both $d-1,d+1$ were allowed up to sign
+modulo $m$. The former requires $d=2$, when $3$ is unavailable.
+Let $e_s(i)$ be the sign of the rise along $i\to i+s$ in a hypothetical
+order. The square condition gives
+\[
+ e_s(i+1)-e_s(i)=e_1(i+s)-e_1(i).
+\]
+Summing around any triangle of fibre and join edges shows that its
+oriented sign sum is invariant under translation by one. This sum,
+$+1$ or $-1$, determines the triple's circular order. Thus translation
+preserves the circular order of every four-clique $F_i\cup F_{i+d}$.
+Translation by $m$ swaps both pairs and so is a half turn on those four
+positions. Choose a direction around the circle so that $0,d,m,d+m$
+appear in that order. Translation by $d$ gives $d,2d,d+m,2d+m$.
+Thus $d,2d,d+m,0$ is an ordered cycle. Its diagonal from $0$ to $2d$
+must be present. Since $1<2d<m$, this forces $2d=m-d$, as required.
+
+Conversely let $m=3d$. Each residue class modulo $d$ induces a six-clique.
+For even $m$ multiply by $m-1$, a unit. The positive edge differences
+are $d,2d,\ldots,5d$ and $3d\pm1$. Use increasing residue order. An
+increasing path closed by an edge has total rise at most $5d$. With two
+exceptional rises it requires $6d-2\le5d$, forcing $d=2$ and a two-edge
+path. With one exceptional rise the endpoint difference is exceptional,
+leaving at most two units of rise, hence at most one other edge.
+With no exceptional rise the path stays in a clique.
+For odd $m$ we have odd $d\ge3$. Use the unit $3d-2$ modulo $6d$
+(its gcd divides four and it is odd). On a cycle traversed in order
+the rises sum to $6d$. The two possible singleton rises are $3d\pm2$.
+Both together already use the circumference. If just one sign occurs,
+its count is a multiple of $d$ by reduction modulo $d$, and
+$d(3d-2)>6d$. Thus the cycle stays in a six-clique.
+
+\subsection{Transport by a nonunit singleton}
+Let $T(v)=v+x$. In this subsection put $g=\gcd(x,2m)$ and let
+$L=2m/g$ be the order of $T$. If $L$ is even, then $\gcd(x/g,L)=1$
+makes $x/g$ odd, so $(L/2)x=m(x/g)\equiv m\pmod{2m}$. Whenever the translate of each edge $vw$ of a
+four-clique gives a nonclique square $(v,w,Tw,Tv)$, its two ascents
+give the same sign-difference identity as above with $T$ replacing
+translation by one. Summing on triangles preserves the circular order of
+the clique under $T$. If $L$ is even then $T^{L/2}(v)=v+m$.
+Consequently each of $F_{-a},F_a$ interlaces $F_0$ by the half-turn
+argument. If there is no edge between the two outer fibres, choose a
+point of each on opposite arcs of $F_0$. They and $F_0$ form a
+circularly ordered four-cycle missing their diagonal. This proves
+impossibility under the stated hypotheses.
+
+For even $m$ suppose all four tests in case 5 fail.
+Write $d_0=\gcd(x,m)>1$ and use $\gcd(a,d_0)=1$. For either
+$B=F_0\cup F_{\pm a}$ its translate is disjoint and the only edges across
+are the four matching edges. Indeed an extra diagonal within
+corresponding fibres needs $2x=0\bmod m$. Between the two sides it
+requires $x\pm a$ to be $0,\pm a$ or $\pm x\bmod m$. Distinctness,
+$x\not\equiv\pm2a$ and $a\not\equiv\pm2x$ exclude these possibilities,
+the last by reduction modulo $d_0$. The argument applies to every
+translate of $B$. The outer difference $2a$ is neither $0,\pm a$ nor
+$\pm x$ modulo $m$. The transport argument now applies. The exceptional
+tuple has the explicit wheel in Table~\ref{tab:baseorders}.
+
+For odd $m$ and odd nonunit $x$ (case 7), $d_0>1$ is odd and $L$ is
+even. Neither $x\equiv\pm2a$ nor $a\equiv\pm2x$ is possible modulo $m$,
+by reduction modulo $d_0$, and $2x\not\equiv0\bmod m$. Thus the same
+squares and missing outer diagonal prove necessity whenever $3a\ne m$.
+For sufficiency write $m=3a$. Connectedness and nonunit $x$ imply
+$\gcd(x,6a)=3$ and $3\nmid a$. Here $a$ is odd and at least five.
+Write $v=r+jx\bmod 6a$ uniquely with $0\le r<3$, $0\le j<2a$.
+Place it at $(r+9j)\bmod 6a$; these are distinct positions.
+Six-cliques are the classes modulo $a$. The positive circular lengths
+for the two singleton directions are $h=3/(2a)$ and $1-h$ in units
+of the circumference. A simple cycle of length at least three with
+both directions exceeds one turn. With just one direction its number
+of interclique edges is a positive multiple of $a$ and their total
+length is at least $a\min(h,1-h)=3/2$. Every one-turn cycle is a clique.
+
+\subsection{Four constructions for even half-order}
+It remains to prove sufficiency in case 5.
+
+\paragraph{The step $x=m/2$.} Write $h=m/2$. All quotient edges are
+complete joins. At $h=2$ the graph is complete. Otherwise enumerate
+the quotient vertices as $ja+bh\bmod m$, $0\le j<h$, $b=0,1$,
+using $\gcd(a,h)=1$. Give each column an ordered pair of distinct
+colours from $\{0,1,2\}$. Neighbouring pairs must differ in both
+positions. From $01$ one step reaches $10,12,20$, two steps reach
+$01,02,12,20,21$ and three reach all six. All six remain reachable
+at each further step, since each has a predecessor. Prescribe the
+pair after $h$ steps as $01$ for even $a$ and $10$ for odd $a$ to
+respect the wrap $ha$. This properly colours the quotient. Ordering
+by colour with each fibre consecutive makes a path with adjacent ends
+visit a quotient clique of at most three vertices, all completely joined.
+
+\paragraph{The congruence $x\equiv\pm2a$.} Connectedness gives
+$\gcd(a,m)=1$, so $a$ is a unit modulo $2m$. In labels $z=a^{-1}v$,
+the joins are between adjacent columns and the short singleton $y$ is
+$2$ or $m-2$. For $m\ge12$ use the following phases modulo one:
+\[
+ t(z)=
+ \begin{cases}
+ z/4+\epsilon z,&y=2,\quad \epsilon=0\ (m\equiv2\bmod4),\
+                       \epsilon=1/(2m)\ (4\mid m),\\
+ (z\bmod2)/4+z/(2m),&y=m-2 .
+ \end{cases}
+\]
+Antipodes are half a turn apart. Either directed arc of a join edge
+has length at least $A=1/4-1/(2m)$, by the formula for a unit step
+and its half-turn translate. Antipodal and singleton edges have both
+arc lengths at least $B=1/2-1/m$. A missing diagonal between fibres
+two apart has shorter arc at most $1/m$ (its difference is $m\pm2$
+for $y=2$, and $\pm2$ for $y=m-2$). Since $A>1/5$, a one-turn cycle
+has at most four vertices. Since $B+3A>1$, a four-cycle of this kind
+uses only join edges. Its opposite vertices lie zero or two columns apart
+and both arcs between them have length at least $2A>1/m$.
+Thus both diagonals are present. For $m=6,8,10$ the same formulas
+give the five positive orders in \path{evidence/seven/short_orders.py}:
+for $(m,y)=(6,2),(8,2),(8,6),(10,2),(10,8)$, respectively, literal
+path enumeration finds $18,24,24,30,30$ adjacent-ended increasing
+paths on four vertices, each complete, and none on more vertices.
+The omitted $(6,4)$ is precisely the exceptional wheel. At $m=4$
+the preceding construction suffices.
+
+\paragraph{The equality $3a=m$.} After the half-width case, $a$ is
+even, $\gcd(a,x)=1$, and $x$ is an odd multiple of three. At $a=2$
+the only candidate is the half-width case, so $a\ge4$. Enumerate the
+six-cliques by $v=jx+ba$, $0\le j<a$, $0\le b<6$. The last $+x$
+step across columns adds three to $b$ on return. Put
+$\delta=1/(2(a-2))$ and use phases $b/6+j\delta$ modulo one.
+Between consecutive columns the short direction has length $\delta$,
+forward at every boundary except the last, where it is backward
+because $(a-2)\delta=1/2$. A cycle using multiple columns needs at
+least two crossing edges. One long crossing of length $1-\delta$
+leaves no room for another crossing and the other edges. Short
+crossings alone cannot return, since their directions on the column
+cycle are acyclic. A one-turn cycle therefore lies in a six-clique.
+
+\paragraph{Odd $L$.} Assume the first three tests have already been
+treated. Put $d_0=\gcd(x,m)$, $k=m/d_0$. The subgroup generated by
+$x$ projects injectively modulo $m$, since it has odd order and does
+not contain $m$. Thus $k=L\ge3$. Choose $u$ so that $ux/m\bmod1$ is
+one of the $k$-division points closest to $1/2$. Adding multiples of
+$k$ to $u$ varies $ua/m\bmod1$ over $d_0$ points spaced $1/d_0$ apart.
+One is in the open middle half: for $d_0=2$ the endpoints are impossible
+because $m=2k$ with odd $k$. Order fibres by $ui/m\bmod1$. Within
+each fibre order its two points by a layer bit constant on cosets of
+$\langle x\rangle$, giving opposite bits to cosets paired by $+m$.
+Distinct tied fibres are ordered by index. Each change of fibre advances
+more than a quarter-turn and less than three quarters. Thus an increasing
+path with adjacent ends visits at most three fibres, spanning a quotient
+clique. A triangle with both types of edge would require $x\equiv\pm2a$
+or $a\equiv\pm2x$, excluded by our assumptions and $\gcd(a,d_0)=1$.
+Complete joins give all chords. Along matchings the layer bit is preserved,
+and within fibres it can only increase, so adjacent ends of matching
+type force the entire path into one layer. This finishes the paired cases.

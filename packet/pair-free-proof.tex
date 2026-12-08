@@ -1,0 +1,144 @@
+\section{The pair-free reduction}\label{app:lines}
+We prove case 1 of Theorem~\ref{thm:decision}. All computations in
+this appendix use integer or rational arithmetic. The source files
+and reference output are in \path{evidence/seven/cover}; the command
+in \path{VERIFY.md} regenerates the frequencies, planes, lines,
+bounds, residual orbits and refutations. The order bound in the finite
+calculation is an output of the reduction.
+
+\paragraph{Testing a multiplier.} Put $S=\{\pm a,\pm b,\pm c,m\}$ for
+the three given short jumps and $w(v)=Kv\bmod N$ for odd $K$. Require
+$w(s)>0$ for every $s\in S$ and break ties by vertex label. Let $T$
+be the vertices reachable from zero by strictly increasing steps,
+including zero. The order is semi-transitive exactly when
+$T\cap(-T)\subset S\cup\{0\}$. Indeed the positive height increments
+on an ordered cycle sum to $N$. If a chord of difference $z$ is
+missing, translate the two arcs independently to start at zero. Their
+increments sum to less than $N$ on each arc, so $z,-z\in T$.
+Conversely two such paths to $z,-z$ for a nonzero non-neighbour
+concatenate after translation into a closed walk of total rise $N$.
+Its proper segments have strictly smaller positive rise, so this is
+a simple ordered cycle missing that chord. An open-band multiplier
+works immediately. If every rise is at least $N/4$, an ordered cycle
+with four or more edges must consist of four quarter rises. If just
+one signed pair of original differences attains the boundary, and
+has order four, its double is $m$. The four points again form a clique.
+
+\paragraph{Restricting the frequencies.}
+Put $X=(a,b,c)/N$, $\theta_i=2\pi(x_i-1/2)$, $P(z)=4+6z+4z^2$ and
+\[
+ F(x)=\left(2\sum_i\cos\theta_i-4\right)
+       \prod_i |P(\exp(\mathrm i\theta_i))|^2 .
+\]
+Positivity forces all three cosines positive. When the open band fails
+for every odd multiplier, the average of $F(KX)$ over odd residues
+is nonpositive. At frequency $v$ the character average is $1$ if
+$v\cdot X=0\bmod1$, $-1$ if $v\cdot X=1/2\bmod1$, and zero otherwise,
+by the geometric sum. Set $A_0=68$, $A_{\pm1}=48$, $A_{\pm2}=16$ and
+the other $A_j=0$. Expanding the product gives the coefficient
+\[
+ (-1)^{\sum v_i}\left[
+ \sum_i (A_{v_i-1}+A_{v_i+1})\prod_{j\ne i}A_{v_j}
+                  -4\prod_i A_{v_i}\right].
+\]
+The constant is $73984$. Some other coefficient therefore contributes
+negatively. For $v\cdot X=0$, sorting absolute coordinates gives
+$001,003,012,023,111,113,122,223$; for $v\cdot X=1/2$ the list is
+$002,011,013,022,112,123,222$. The formula only needs the box
+$|v_i|\le3$.
+
+\paragraph{From a relation to lines.}
+For $v\cdot X=e\bmod1$ take a unimodular column reduction to
+$(g,0,0)$, $g=\gcd(v_i)$. The fixed coordinate takes every value
+$(e+j)/g$, $0\le j<g$; call the two free coordinates $y$. Each jump
+now has form $B_i\cdot y+C_i/h$, with $h$ the least common multiple
+of two and the constant denominators. Discard identities forcing a
+zero, antipode, repeated signed difference or complementary pair.
+The surviving 17 planes are generated in \path{relations.py}.
+
+On each plane the routine \texttt{patch} finds a unit $u\bmod h$ and
+a centre $t$ on the mesh $1/\mathrm{lcm}(48,h)$. For $K=u\bmod h$
+all varying coordinates fall in the open band whenever $Ky$ is
+within sup distance $r$ of $t$. Take $r$ no greater than the minimum
+distance from $B_i\cdot t+uC_i/h$ to the two band ends divided by
+$\|B_i\|_1$ for varying coordinates inside the band. Constant
+coordinates must be in the closed band. At a boundary the unit $u$
+forces an original order-four jump, unique up to sign. Exact tests
+produce $r>0$ on every plane.
+
+The possible $Ky$ modulo $\Z^2$ are the coset $uy+\Lambda$ for
+$\Lambda=\Z^2+\Z hy$. If the shortest nonzero dual vector has length
+$s$, every point is within $\sqrt{7/12}/s$ of $\Lambda$. Extend a
+shortest vector to a dual basis and reduce the parallel component of
+the other vector to length at most $s/2$. Its perpendicular component
+has length at least $\sqrt3s/2$. Round the first scalar product to an
+integer, then adjust perpendicularly to round the second. The two
+orthogonal displacements have lengths at most $1/(2s)$ and
+$1/(\sqrt3s)$. Thus either the patch is hit or there is a dual vector
+$j(A,B)$ with $(A,B)$ primitive and $j^2(A^2+B^2)r^2\le1$. Then
+$Ay_1+By_2=q\bmod1$ with denominator dividing $hj$. Enumerate these
+bounded primitive pairs up to simultaneous sign, all admissible $j$,
+and every such $q$. With $A\alpha+B\beta=1$ the full solution is
+$(\alpha q-Bz,\beta q+Az)$. The jumps become $a_i z+c_i/H\bmod1$,
+$H=\mathrm{lcm}(h,\mathrm{den}(q))$. All denominators used for an
+actual input divide $N$: the coordinates initially come from an
+integral change of basis and $q$ is an integral combination of them.
+After generating 14,728 lines, removing invalid identities and
+identifying signs, permutations, translations of $z$ by multiples
+of $1/H$ and units on the torsion coordinate leaves 4,091. A unit
+modulo $H$ lifts to a unit modulo $N$ by prescribing residue one at
+the remaining prime divisors; the variable $z$ scales with it.
+
+\paragraph{An infinite interval of valid orders on each line.}
+The subgroup generated by $1/H,z$ has order $N$, since it contains
+all three jumps and the antipode and the graph is connected. Write
+$d=N/H$. The order of $Hz$ is $d$. For $K=u\bmod H$ the variable
+$Kz$ lies on a translated grid of spacing $1/d$. For odd $u$ and a
+centre $t=p/\mathrm{lcm}(384,H)$ let
+$\delta_i=\|a_it+c_i u/H\|$ be distance to the nearest integer.
+For mode $M=4$ or $6$ require $\delta_i\ge1/M$ at constant coordinates
+and $\delta_i>1/M$ at varying ones. If
+\[
+ d>\max_{a_i\ne0}\left\lfloor
+       \frac{|a_i|}{2(\delta_i-1/M)}\right\rfloor ,
+\]
+the grid point nearest $t$ retains the required margin.
+\path{line_check.cpp} finds mode four with a unit $u$ for 4,073 lines;
+the closed-band argument then applies. For each remaining line the
+checker exhibits a mode-six centre and also requires $d>6\max|a_i|$.
+Use abstract steps $(a_i,c_i)$ and their negatives and $(0,H/2)$ in
+$\Z\oplus\Z/H\Z$. A one-turn cycle at the grid point has at most six
+steps. If its total $(A,C)$ closes in the graph, $Az+C/H=0\bmod1$
+implies $d\mid A$, hence $A=0$ and $C=0\bmod H$. Along the interval
+to the centre no step crosses height zero. The winding of such a
+closed multiset is consequently a continuous integer and stays one.
+At the centre enumerate all multisets of four to six steps closing
+abstractly with winding one. For each, every nonempty proper
+submultiset must sum to an allowed abstract step. The test succeeds
+on all 18 lines, so every contiguous segment in every ordering gives
+a chord in the actual graph. The accompanying output lists their
+centres and bounds individually.
+
+\paragraph{Below each line's bound.}
+Let $b$ be the computed bound on a line. For $1\le d\le b$ write
+$z=P/(Hd)$ with $\gcd(P,d)=1$. One such $P$ per residue modulo $H$
+suffices: for $P'\equiv P\bmod H$ solve
+$P\ell=(P'-P)/H\bmod d$. Then $1+H\ell$ is a unit modulo $Hd$
+carrying $P$ to $P'$ and fixing the constants. Discard inadmissible
+graphs, then test odd multipliers using the reachability criterion
+above. Across 173,572 values of $d$ counted with line multiplicity,
+263,497 inputs survive, with maximum $N=400$. The largest $b$ is 194.
+Of these inputs 262,759 have verified orders; folding the residuals
+under units gives precisely Table~\ref{tab:ten}.
+
+For those ten, \path{refute.py} branches on each remaining unoriented
+edge, fixing zero as a source by vertex transitivity. It forbids
+directed cycles of lengths three to five and, on each such cycle
+missing a chord, every orientation with only one reversed edge.
+These clauses are necessary; unit propagation only removes impossible
+assignments. For each surviving full assignment test acyclicity and
+every oriented endpoint edge. In its reachability interval, any
+comparable pair occurs together on a path, so a missing edge rejects
+the assignment. Only $(30,1,5,6)$ reaches this last test, with 126
+full assignments, all rejected. Both branches are exhausted throughout.
+This proves both directions for all orders without a complementary pair.

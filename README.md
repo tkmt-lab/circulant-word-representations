@@ -2,7 +2,7 @@
 
 **Tatsuhiko Takimoto** (independent researcher)
 
-Version 1.0.0 — 2026-12-02. DOI: —.
+Version 1.1.0 — 2026-12-10. DOI: to be assigned on publication (Concept DOI `10.5281/zenodo.24723024`).
 
 A word represents a graph when every vertex occurs, and each pair of distinct letters alternates in the restricted word exactly when the vertices are adjacent. The [paper](packet/paper.pdf) ([LaTeX source](packet/paper.tex)) classifies which circulant graphs of degree five, six and seven have such a word, reading a jump in either direction around the circle.
 
@@ -11,18 +11,19 @@ A word represents a graph when every vertex occurs, and each pair of distinct le
 3. For connected simple seven-regular circulants through order 60, 2,792 of 3,087 orbits are representable and 295 are not.
 4. For integers d ≥ 2 and m > 3d, C₂ₘ(1,d,m−d,m) is non-representable.
 5. For odd m ≥ 7, C₂ₘ(2,4,m−4,m) contains an induced wheel with a five-cycle as rim and is non-representable.
+6. **Added in v1.1.0 (Theorem 6)**: For every even order at least 8, connected simple seven-regular circulants are completely classified: without a complementary pair, exactly ten jump-set orbits are non-representable; with a complementary pair, six arithmetic conditions on the half-order and unpaired jump decide representability.
 
-Not claimed: bibliographic priority, a classification at all orders in degree seven, extension of the degree-six and degree-seven results to disconnected circulants, a Lean formalization of the six- or seven-regular results or of the entire paper, and human peer review. See [`packet/NOT-CLAIMED.md`](packet/NOT-CLAIMED.md).
+Not claimed: bibliographic priority, extension of the degree-six and degree-seven results to disconnected circulants, a Lean formalization of the six- or seven-regular results or of the entire paper, and human peer review. See [`packet/NOT-CLAIMED.md`](packet/NOT-CLAIMED.md).
 
 ## Contents
 
-- [`packet/`](packet/): the distributed packet, unchanged: paper, certificates, saved evidence, Lean sources, [claims](packet/claims.json) ([claim table](packet/CLAIMS.md)), [reviews](packet/reviews/), [editions checked](packet/EDITIONS.md), and a [Japanese README](packet/README.ja.md).
+- [`packet/`](packet/): the distributed packet, unchanged: paper, certificates, saved evidence, Lean sources, [claims](packet/claims.json) ([claim table](packet/CLAIMS.md)), [reviews](packet/reviews/), [editions checked](packet/EDITIONS.md), [changelog](packet/CHANGELOG.md), and a [Japanese README](packet/README.ja.md).
 
 ## Reproduce
 
-The commands are in [`packet/VERIFY.md`](packet/VERIFY.md). They check every packet file against `packet/MANIFEST.json`, rebuild the paper, replay the finite checks and certificates, and run an independent SAT audit of degree seven. The reference environment is Debian 13 with Python 3 and pdfTeX. The first job of [`.github/workflows/verify.yml`](.github/workflows/verify.yml) runs these commands.
+The commands are in [`packet/VERIFY.md`](packet/VERIFY.md). They check every packet file against `packet/MANIFEST.json`, rebuild the paper, replay the finite checks and certificates, run an independent SAT audit of degree seven, and replay the finite line checks and obstruction searches for Theorem 6. The reference environment is Debian 13 with Python 3, g++, and pdfTeX. The first job of [`.github/workflows/verify.yml`](.github/workflows/verify.yml) runs these commands.
 
-The second job builds the Lean sources in `packet/formal` (Lean 4.19.0, pinned mathlib) with `lake build` and runs `lake env lean Audit.lean`. It fails if the printed axioms include `sorryAx` or anything other than `propext`, `Classical.choice` and `Quot.sound`. The packet records that this build and audit on the renamed sources had not yet been run before this release; the workflow is that run.
+The second job builds the Lean sources in `packet/formal` (Lean 4.19.0, pinned mathlib) with `lake build` and runs `lake env lean Audit.lean`. It fails if the printed axioms include `sorryAx` or anything other than `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Authorship and AI assistance
 

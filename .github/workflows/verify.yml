@@ -16,7 +16,7 @@ jobs:
       - name: Install tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates bash coreutils gawk python3 python3-pip texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
+          apt-get install -y --no-install-recommends git ca-certificates bash coreutils gawk g++ python3 python3-pip texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
       - uses: actions/checkout@v4
       - name: Commands from packet/VERIFY.md
         working-directory: packet
@@ -46,6 +46,12 @@ jobs:
           export PYTHONPATH="$work/deps"
           python3 -B evidence/seven/audit.py evidence/seven/census.tsv
           python3 -B evidence/seven/families.py
+          python3 -B evidence/seven/short_orders.py
+          python3 -B evidence/seven/check_cases.py
+          python3 -B evidence/seven/cover/verify.py > "$work/cover.txt"
+          cmp evidence/seven/cover/reference.txt "$work/cover.txt"
+          python3 -B make_manifest.py > "$work/MANIFEST.json"
+          cmp MANIFEST.json "$work/MANIFEST.json"
           python3 -B verify_manifest.py
 
   lean:

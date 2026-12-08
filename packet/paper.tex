@@ -19,6 +19,7 @@
 \maketitle
 \begin{abstract}
 With jumps measured by circular distance, every simple five-regular circulant graph has a representing word. On each connected component, a single integer multiplier orders the vertices semi-transitively. A Lean proof includes the passage from the component orders to a word for the whole graph. Among connected simple six-regular circulants, exactly six jump-set orbits fail to have a representing word. A character average reduces the proof above order 90 to a finite enumeration of circles and four explicit families of orders. For connected simple seven-regular circulants the 3,087 orbits through order 60 comprise 2,792 positive and 295 negative orbits. The non-representable family $C_{2m}(1,d,m-d,m)$, for $d\ge2$ and $m>3d$, gives at least $\lfloor(m-1)/3\rfloor-1$ negative orbits at each order $2m$ with $m\ge7$. For odd $m\ge7$, $C_{2m}(2,4,m-4,m)$ contains an induced five-rimmed wheel and is non-representable.
+We classify the jump sets of connected simple seven-regular circulants at every even order. Without complementary jumps there are ten negative orbits. With a complementary pair, the parity of the half-order and the parity, order and residue of the remaining jump give arithmetic tests.
 \end{abstract}
 
 \section{Jumps, words and orders}\label{sec:model}
@@ -170,14 +171,92 @@ For each odd $m\ge7$, the connected simple seven-regular circulant $C_{2m}(2,4,m
 The four positive distances are distinct and $\gcd(2,m)=1$. Use hub zero and rim $(2,4,m,-4,-2)$. These five distinct neighbours have successive distances $2,m-4,m-4,2,4$. The other distances form the multiset
 $\{m-2,m-2,6,6,\min(8,2m-8)\}$. The odd distance $m-2$ differs from both odd jumps. The minimum is six at $m=7$ and eight for $m\ge9$, and neither even value is two or four. Thus the rim is an induced pentagon. To see why the wheel obstructs representation, cut a hypothetical topological order at the hub. Two successive rim arcs pointing around the rim in the same direction would give a nonclique four-cycle through the hub with three ascents or three descents. Hence the rim orientations must alternate, impossible at odd length. Induced heredity finishes the proof. Direct checks on 513 pairs $(m,d)$ through $m=60$ and on the 27 odd wheel cases through $m=59$ test the two constructions at finite orders. The cyclic-order and distance arguments prove the unbounded statements.
 
+\subsection{A decision at every even order}\label{sec:decision}
+Write $|s|_h=\min(s\bmod h,(-s)\bmod h)$, with nonnegative residues.
+Let $J$ consist of three distinct short jumps in $(0,m)$. Call two elements
+\emph{complementary} if they sum to $m$. When a pair exists, write it as
+$\{a,m-a\}$, with $a<m/2$, and write $x$ for the remaining jump.
+The values of $a$ and $x$ refer to the original numbering.
+
+\begin{result}\label{thm:decision}
+Let $N=2m\ge8$ and let $G=C_N(J\cup\{m\})$ be simple, connected and
+seven-regular. The following tests decide whether $G$ has a representing word. Cases 2--7 assume that the complementary pair exists.
+\begin{enumerate}
+\item Without a complementary pair, the answer is yes except for the orbits
+in Table~\ref{tab:ten}. An orbit allows signs, reordering and one common
+unit multiplier modulo $2m$.
+\item For odd $m$, even $x$, and $\gcd(x,m)=1$, put $d=|ax^{-1}|_m$,
+taking the inverse modulo $m$. The answer is yes exactly when $m=5$ or $d\ne2$.
+\item For odd $m$, even $x$, and $\gcd(x,m)>1$, the answer is always yes.
+\item For even $m$ and $\gcd(x,2m)=1$, the answer is yes exactly when $3a=m$.
+\item For even $m$ and $\gcd(x,2m)>1$, put $L=2m/\gcd(x,2m)$.
+The answer is yes exactly when $(m,a,x)\ne(6,1,4)$ and at least one of
+\[
+ 2x=m,\qquad x\equiv\pm2a\pmod m,\qquad 3a=m,\qquad L\text{ odd}
+\]
+holds.
+\item For odd $m$, odd $x$, and $\gcd(x,2m)=1$, the answer is yes exactly when $3a=m$.
+\item For odd $m$, odd $x$, and $\gcd(x,2m)>1$, the answer is yes exactly when $3a=m$.
+\end{enumerate}
+\end{result}
+
+\begin{table}[ht]\centering
+\begin{tabular}{rl}
+$N$ & Short triples\\\hline
+\pairFreeExceptions
+\end{tabular}
+\caption{Negative orbits without complementary jumps. Each entry is the least sorted, sign-folded unit image.}\label{tab:ten}
+\end{table}
+
+Each jump has just one complement. Two different pairs among three jumps
+would have to share an element and hence coincide. The parity and gcd tests
+therefore partition all presentations, including those with $m/2\in J$
+(a single occurrence never constitutes a pair). A unit $u$ fixes $m$ and
+sends the pair to the two distances with shorter member $|ua|_m$ and
+the singleton to $|ux|_{2m}$. Multiplying witnesses by $u^{-1}$ returns
+them to the original vertices. For a unit singleton modulo $2m$, taking
+$u=x^{-1}$ gives the new short pair member $d=|ua|_m$. Then $3d=m$
+is equivalent to $3a=m$, since both mean additive order three modulo $m$.
+In case 2 an odd lift of $x^{-1}\bmod m$ sends $x$ to short distance
+$m-1$. Alternatively scaling this coordinate by $2$ modulo $m$ with
+its odd lift gives singleton distance $2$ up to sign. The excluded pair
+then has distances $\{4,m-4\}$ for $m\ge7$, including $\{3,4\}$ at $m=7$.
+
+In case 5 one can choose a unit $u$ modulo $2m$ with $ux\equiv g$,
+where $g=\gcd(x,2m)$. Lift $(x/g)^{-1}\bmod L$ by prescribing residue
+one at primes dividing $g$ but not $L$. With $r=|ua|_m$, the four tests
+in the displayed order become $L=4$, $2r\equiv\pm g\bmod m$, $3r=m$,
+and $g\nmid m$. Indeed the order-four residues are $\pm m/2$ and $m$
+belongs to $\langle x\rangle$ exactly when $L$ is even. The exceptional
+tuple is stated in the original distances.
+
+Appendix~\ref{app:orders} proves the paired cases using the two vertices
+over each residue modulo $m$. Appendix~\ref{app:lines} proves the
+pair-free case by reducing all orders to exact finite checks. The first
+ten rows of \path{evidence/seven/census.tsv} give the base in
+Table~\ref{tab:baseorders}. The witnesses use the representative's own
+vertex labels. Exhausting the triples and their unit images as in
+Theorem~\ref{thm:finite} gives one, two and seven orbits at these orders.
+The two wheel entries give rim sets, in each case with hub zero.
+In particular the even singleton at $m=5$ is positive although $d=2$.
+\begin{table}[ht]\centering
+\begin{tabular}{rll}
+$m$ & Short triple & Witness\\\hline
+\smallSevenOrders
+\end{tabular}
+\caption{The base $m=4,5,6$. $K$ orders vertices by $(Kv\bmod 2m,v)$.}\label{tab:baseorders}
+\end{table}
+
 \input{related-work.tex}
 
 \section{Conclusion}
-At degree five the multiplier construction on each component proves representability at every order. For connected simple six-regular circulants a finite obstruction list suffices, because the two-relation argument gives a uniform cutoff. For connected simple seven-regular circulants the finite classification ends at order 60. At order $2m$ with $m\ge7$, the first family gives at least $\lfloor(m-1)/3\rfloor-1$ distinct negative orbits. For odd $m\ge7$, the second family has an induced wheel. Which jump sets give all the exceptions at degree seven? The two families above leave that question open. We make no claim of bibliographic priority, unrestricted graph-isomorphism counts, or a classification of disconnected inputs in degrees six and seven. The formal proof covers the parameter theorem in degree five.
+At degree five the multiplier construction on each component proves representability at every order. For connected simple six-regular circulants a finite obstruction list suffices, because the two-relation argument gives a uniform cutoff. Theorem~\ref{thm:decision} decides every connected simple seven-regular presentation. Its first case exhausts a finite list. In the other six cases a complementary pair produces complete joins between antipodal fibres, and the remaining step determines which orders or obstructions are possible. Version 1.0.0 gave the census through order 60 and two infinite negative families. We make no claim of bibliographic priority, unrestricted graph-isomorphism counts, or a classification of disconnected inputs in degrees six and seven. The formal proof covers the parameter theorem in degree five.
 
 \paragraph{Proofs and computation.}
-The reproduction guide starts at \path{VERIFY.md}. The Lean theorem concerns degree five. The degree-six classification uses exact finite computations and a general covering proof. The degree-seven results use finite certificates and the two direct arguments above.
+The reproduction guide starts at \path{VERIFY.md}. The Lean theorem concerns degree five. The degree-six classification uses exact finite computations and a general covering proof. The degree-seven classification combines the finite certificates with the fibre constructions and the exact covering calculation in the appendices.
 
 \paragraph{Use of AI.}
 AI tools assisted with proof development, implementation and computational checks. Codex was used to draft the manuscript. The author takes responsibility for this manuscript, which has yet to undergo human peer review.
+\input{paired-proofs.tex}
+\input{pair-free-proof.tex}
 \end{document}

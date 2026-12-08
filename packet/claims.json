@@ -88,17 +88,35 @@
       ],
       "verdict": "confirmed",
       "conditions": "Odd integers m ≥ 7. The five rim vertices induce a cycle."
+    },
+    {
+      "number": 6,
+      "section": "sec:decision",
+      "latex_label": "thm:decision",
+      "quantification": "Every connected simple seven-regular circulant on N=2m >= 8 with three distinct short jumps and the antipodal jump. The seven cases of Theorem 6 decide word-representability in both directions.",
+      "proof": "Exact relation and line enumeration for the ten negative pair-free orbits. Fibre orders and obstructions for paired jumps, with an exhaustive base at m=4,5,6.",
+      "verification_report": "reviews/seven-classification.md",
+      "evidence": [
+        "paper.tex",
+        "paired-proofs.tex",
+        "pair-free-proof.tex",
+        "evidence/seven/cover/verify.py",
+        "evidence/seven/cover/reference.txt",
+        "evidence/seven/short_orders.py",
+        "evidence/seven/census.tsv",
+        "evidence/seven/check_cases.py"
+      ],
+      "verdict": "confirmed",
+      "conditions": "Orbits allow sign, permutation and a common unit modulo 2m. In the odd half-order, even singleton cases, test invertibility modulo m. In all other paired cases use modulo 2m."
     }
   ],
   "not_claimed": [
     "Bibliographic priority or first discovery.",
-    "A classification at all orders in degree seven.",
     "Equality of jump-set orbit counts and counts up to unrestricted graph isomorphism.",
     "Extension of the degree-six and degree-seven classifications to disconnected circulants.",
     "Lean formalization of arbitrary numbering extraction, the six- or seven-regular results, or the entire paper."
   ],
   "remaining_obligations": [
-    "Confirm outstanding published-edition passages when legally accessible.",
-    "Build and audit the renamed Lean sources with pinned dependencies."
+    "Confirm outstanding published-edition passages when legally accessible."
   ]
 }

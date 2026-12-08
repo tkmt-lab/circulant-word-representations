@@ -80,3 +80,30 @@ for v, e, z, j, lo, hi in WINDOWS:
     assert max(e / (hi-lo), 5*e*max(v)) <= max(int(r["floor_e_over_w"]) for r in positive)
     data.append((triple(v), e, triple(z), j, f"$({lo},{hi})$", *check(v,e,z,j,lo,hi)))
 table("windowRows", data)
+
+# Read the pair-free residuals from the exact line replay.
+by_order = {}
+for line in (root / "evidence/seven/cover/reference.txt").read_text().splitlines():
+    fields = line.split()
+    if fields[:1] == ["residual"]:
+        n, *jumps = map(int, fields[1:])
+        by_order.setdefault(n, []).append(triple(jumps))
+table("pairFreeExceptions", [(n, ", ".join(jumps)) for n, jumps in by_order.items()])
+
+# Recover the smallest multiplier giving the actual stored permutation.
+small = []
+with (root / "evidence/seven/census.tsv").open() as source:
+    for n, a, b, c, size, method, witness in csv.reader(source, delimiter="\t"):
+        n = int(n)
+        if n > 12:
+            continue
+        vertices = list(map(int, witness.split(",")))
+        if method == "order":
+            k = next(k for k in range(1, n)
+                     if sorted(range(n), key=lambda v: (k*v % n, v)) == vertices)
+            entry = f"$K={k}$"
+        else:
+            assert method == "wheel"
+            entry = r"wheel $\{" + witness + r"\}$"
+        small.append((n//2, triple((a, b, c)), entry))
+table("smallSevenOrders", small)
